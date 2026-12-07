@@ -1,1 +1,16 @@
-{"name":"RAGAM FIT 2.0","short_name":"RAGAM FIT","start_url":"./index.html","display":"standalone","background_color":"#080d0a","theme_color":"#080d0a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "RAGAM FIT 2.0",
+  "short_name": "RAGAM FIT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d0a",
+  "theme_color": "#080d0a",
+  "icons": [
+    {
+      "src": "rk-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
