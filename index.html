@@ -1,118 +1,73 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101510">
-<meta name="description" content="RAGAM FIT — your 180-day fitness transformation companion">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RAGAM FIT</title>
-<style>
-:root{--bg:#0b0f0c;--panel:#151c17;--panel2:#1c261f;--green:#b6ff45;--muted:#a5b1a8;--line:#29352d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1d3020 0,transparent 34%),var(--bg);color:#f4f7f3;font-family:Inter,system-ui,Arial,sans-serif}
-header{padding:24px 20px 16px;max-width:760px;margin:auto} .brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--green)}.tag{color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:1.5px}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.hero{background:linear-gradient(135deg,#1b2b1d,#121a14);border:1px solid #314532;border-radius:22px;padding:20px;margin:8px 0 16px}
-.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:29px;line-height:1.1;margin:10px 0}.hero p{color:#bdc9bf;font-size:13px;margin:0 0 16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#101711;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{font-size:20px;color:var(--green);display:block}.stat small{color:var(--muted);font-size:10px}
-.progress{height:8px;background:#29352d;border-radius:20px;overflow:hidden;margin-top:14px}.progress div{height:100%;background:var(--green);width:0%;transition:.2s}
-.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0}.tab{border:1px solid var(--line);background:var(--panel);color:#dce5dd;padding:10px 14px;border-radius:999px;white-space:nowrap;font-weight:700}.tab.active{background:var(--green);color:#101510;border-color:var(--green)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.card h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.dayinput{display:flex;align-items:center;gap:8px}.dayinput input{width:78px;background:#0b110d;border:1px solid var(--line);border-radius:10px;padding:9px;color:white;font-size:15px}
-.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.item:last-child{border:0}.item input{accent-color:var(--green);width:18px;height:18px}.item.done span{text-decoration:line-through;color:#87958b}
-.pill{background:#27352a;color:var(--green);padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#0b110d;border:1px solid var(--line);border-radius:10px;padding:11px;color:#fff;font:inherit}.field textarea{min-height:70px;resize:vertical}
-button.primary{background:var(--green);color:#11180f;border:0;border-radius:11px;padding:11px 15px;font-weight:900;margin-top:12px;width:100%}
-.meal{padding:10px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal b{font-size:13px}.meal p{color:var(--muted);font-size:12px;margin:4px 0 0}
-.log{font-size:12px;color:#c7d1c9;padding:8px 0;border-bottom:1px solid var(--line)}
-footer{text-align:center;color:#657268;font-size:11px;padding:18px}
-.hidden{display:none!important}
-@media(min-width:600px){.hero h1{font-size:36px}.grid{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<header><div class="brand">RAGAM <span>FIT</span></div><div class="tag">180-DAY TRANSFORMATION</div></header>
-<main>
-<section class="hero">
-<div class="eyebrow">YOUR COMEBACK STARTS TODAY</div>
-<h1>Build strength.<br>Change your habits.</h1>
-<p>One day at a time. Track your training, food and progress — right from your phone.</p>
-<div class="stats">
-<div class="stat"><b id="dayStat">1/180</b><small>CHALLENGE DAY</small></div>
-<div class="stat"><b id="doneStat">0%</b><small>TODAY COMPLETE</small></div>
-<div class="stat"><b id="weightStat">—</b><small>LAST WEIGHT (KG)</small></div>
-</div>
-<div class="progress"><div id="bar"></div></div>
-</section>
-<nav class="tabs">
-<button class="tab active" data-tab="workout">Workout</button><button class="tab" data-tab="diet">Diet</button><button class="tab" data-tab="progress">Progress</button>
-</nav>
-<section id="workout">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d0a"><link rel="manifest" href="manifest.json"><title>RAGAM FIT 2.0</title><style>
+:root{--g:#c1ff59;--bg:#080d0a;--panel:rgba(15,23,18,.92);--line:#354638;--muted:#aab6ad}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#050a07d9,#050a07f2),url('ragam-transformation.png') center/cover fixed;color:#f4f7f3;font-family:system-ui,Arial}header,main{max-width:760px;margin:auto;padding:20px 16px}.logo{font-weight:950;letter-spacing:2px;font-size:22px}.logo span{color:var(--g)}.tag{color:var(--muted);font-size:10px;letter-spacing:2px}.hero{border:1px solid #58704d;border-radius:24px;padding:22px;background:linear-gradient(110deg,#071009ed,#0a150bd1),url('ragam-transformation.png') center 25%/cover;box-shadow:0 18px 45px #0008}.kicker{color:var(--g);font-size:10px;font-weight:900;letter-spacing:2px}.hero h1{font-size:32px;line-height:1.1;margin:12px 0}.hero p,.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#050b08c9;border:1px solid var(--line);border-radius:14px;padding:11px}.stat b{display:block;color:var(--g);font-size:20px}.stat small{font-size:9px;color:var(--muted)}.bar{height:7px;background:#29352d;border-radius:20px;margin-top:14px;overflow:hidden}.bar div{height:100%;background:var(--g);width:0}.tabs{display:flex;gap:8px;margin:15px 0;overflow:auto}.tab{border:1px solid var(--line);background:#101912;color:white;border-radius:99px;padding:10px 15px;font-weight:800;white-space:nowrap}.active{background:var(--g);color:#10170d}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(12px)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{color:var(--g);background:#263722;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:900}.item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff17;font-size:13px}.item input{accent-color:var(--g);width:18px;height:18px}.item.done span{text-decoration:line-through;color:#819087}.day input,.field input,.field textarea{background:#080e0a;color:white;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}.day input{width:70px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;background:var(--g);border:0;border-radius:11px;padding:13px;font-weight:900;margin-top:12px}.meal{padding:10px 0;border-bottom:1px solid #ffffff17}.meal p{margin:4px 0;color:var(--muted);font-size:12px}.photo{width:100%;border-radius:14px;margin-top:8px}.hidden{display:none!important}.log{font-size:12px;padding:8px 0;border-bottom:1px solid #ffffff17;color:#cbd5ce}footer{text-align:center;color:#718076;font-size:10px;padding:20px}
+
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.calendar-grid span,.calendar-grid button{min-width:0;text-align:center;padding:9px 0;border-radius:10px;font-size:11px}
+.calendar-grid span{color:var(--muted)}
+.calendar-grid button{background:#080e0a;color:#eef5ee;border:1px solid var(--line)}
+.calendar-grid button.today{border-color:var(--g);color:var(--g)}
+.calendar-grid button.scheduled{background:#263722;border-color:#526b43}
+.calendar-grid button.selected{background:var(--g);color:#10170d;font-weight:900}
+.reminder-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reminder-row input,.reminder-row select{width:100%;background:#080e0a;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+.small-btn{background:#263722;color:var(--g);border:1px solid var(--line);padding:8px 11px;border-radius:10px}
+</style></head><body><header><div class="logo">RAGAM <span>FIT</span></div><div class="tag">180-DAY TRANSFORMATION • PREMIUM 2.0</div></header><main>
+<section class="hero"><div class="kicker">YOUR JOURNEY. YOUR PROGRESS.</div><h1>Stronger every day.<br>Better every week.</h1><p>Train smart, eat well and track the small wins that build your transformation.</p><div class="stats"><div class="stat"><b id="ds">1/180</b><small>CHALLENGE DAY</small></div><div class="stat"><b id="pct">0%</b><small>WORKOUT DONE</small></div><div class="stat"><b id="ws">—</b><small>LAST WEIGHT</small></div></div><div class="bar"><div id="bar"></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="workout">Workout</button><button class="tab" data-tab="diet">Nutrition</button><button class="tab" data-tab="progress">My Progress</button><button class="tab" data-tab="calendar">Calendar & Alarm</button></nav>
+<section id="workout"><div class="card"><div class="row"><h3>Today's training</h3><span class="pill" id="split"></span></div><div class="row"><span class="muted">Challenge day</span><div class="day"><button class="tab" id="prev">−</button> <input id="day" type="number" min="1" max="180" value="1"> <button class="tab" id="next">+</button></div></div><div id="exercises"></div><p class="muted">Start light, use controlled form and ask your trainer to check technique.</p></div><div class="card"><h3>Your transformation inspiration</h3><img class="photo" src="ragam-transformation.png" alt="Your six-month transformation reference"><p class="muted">Your own uploaded transformation collage is used as the visual theme. Actual results vary with consistency, recovery and nutrition.</p></div><div class="card"><h3>Weekly training rhythm</h3><div class="meal"><b>Mon</b><p>Chest + triceps</p></div><div class="meal"><b>Tue</b><p>Back + biceps</p></div><div class="meal"><b>Wed</b><p>Legs + abs</p></div><div class="meal"><b>Thu</b><p>Recovery / walking</p></div><div class="meal"><b>Fri</b><p>Shoulders + upper body</p></div><div class="meal"><b>Sat</b><p>Full body + light cardio</p></div><div class="meal"><b>Sun</b><p>Rest</p></div></div></section>
+<section id="diet" class="hidden"><div class="card"><h3>Everyday nutrition</h3><div class="meal"><b>Breakfast</b><p>Eggs or paneer + idli/oats + fruit</p></div><div class="meal"><b>Lunch</b><p>Rice + chicken/fish or dal + vegetables + curd</p></div><div class="meal"><b>Snack</b><p>Banana + roasted chana / curd</p></div><div class="meal"><b>Pre-workout</b><p>Banana and water, 45–60 minutes before gym</p></div><div class="meal"><b>Dinner</b><p>Chapati/rice + chicken/fish/paneer/tofu + vegetables</p></div><p class="muted">Initial protein guide: around 110–130 g/day; adjust to your needs and progress. Avoid crash diets.</p></div><div class="card"><h3>Daily nutrition checklist</h3><div id="foods"></div></div></section>
+<section id="progress" class="hidden"><div class="card"><h3>Progress check-in</h3><div class="grid"><div class="field"><label>Weight (kg)</label><input id="weight" type="number" step=".1"></div><div class="field"><label>Waist (cm)</label><input id="waist" type="number" step=".1"></div><div class="field"><label>Date</label><input id="date" type="date"></div></div><div class="field" style="margin-top:10px"><label>Notes</label><textarea id="notes" placeholder="Energy, strength, sleep..."></textarea></div><button class="primary" id="save">SAVE CHECK-IN</button></div><div class="card"><h3>Progress history</h3><div id="history" class="muted">No check-ins yet.</div></div></section>
+<section id="calendar" class="hidden">
 <div class="card">
-<div class="row"><h2>Today's session</h2><span class="pill" id="split">CHEST + TRICEPS</span></div>
-<div class="row"><span class="muted">Challenge day</span><div class="dayinput"><button class="tab" id="prev">−</button><input id="day" type="number" min="1" max="180" value="1"><button class="tab" id="next">+</button></div></div>
-<div id="exerciseList"></div>
-<p class="muted">Start light. Use controlled form and ask your gym trainer to check technique.</p>
+ <div class="calendar-head"><button class="small-btn" id="monthPrev">‹</button><h3 id="monthLabel">Monthly schedule</h3><button class="small-btn" id="monthNext">›</button></div>
+ <div class="calendar-grid" id="calendarGrid"></div>
+ <p class="muted">Tap a date to view or add a monthly schedule note. Training days follow your 7-day split.</p>
+ <div class="field"><label>Selected date note</label><textarea id="calendarNote" placeholder="Example: Gym at 6 PM, progress photo, rest day..."></textarea></div>
+ <button class="primary" id="saveNote">SAVE DATE NOTE</button>
+ <div id="selectedDateLabel" class="muted" style="margin-top:9px"></div>
 </div>
-<div class="card"><h2>Weekly rhythm</h2><div class="meal"><b>Mon</b><p>Chest + triceps</p></div><div class="meal"><b>Tue</b><p>Back + biceps</p></div><div class="meal"><b>Wed</b><p>Legs + abs</p></div><div class="meal"><b>Thu</b><p>Recovery / walking</p></div><div class="meal"><b>Fri</b><p>Shoulders + upper body</p></div><div class="meal"><b>Sat</b><p>Full body + light cardio</p></div><div class="meal"><b>Sun</b><p>Rest</p></div></div>
-</section>
-<section id="diet" class="hidden">
-<div class="card"><h2>Simple home-food guide</h2>
-<div class="meal"><b>Breakfast</b><p>3 eggs or paneer + idli/oats + fruit</p></div>
-<div class="meal"><b>Lunch</b><p>Rice + chicken/fish or dal + vegetables + curd</p></div>
-<div class="meal"><b>Evening snack</b><p>Banana + roasted chana / curd</p></div>
-<div class="meal"><b>Pre-workout</b><p>Banana and water, 45–60 minutes before gym</p></div>
-<div class="meal"><b>Dinner</b><p>Chapati/rice + chicken/fish/paneer/tofu + vegetables</p></div>
-<p class="muted">A practical starting protein goal is about 110–130 g/day; adjust with your progress and appetite. No crash diets or fat burners.</p>
+<div class="card">
+ <h3>Workout alarm & reminders</h3>
+ <p class="muted">Set a daily reminder time. Allow notifications when your browser asks.</p>
+ <div class="reminder-row">
+  <div class="field"><label>Reminder time</label><input id="alarmTime" type="time" value="17:30"></div>
+  <div class="field"><label>Reminder type</label><select id="alarmType"><option value="Gym time">Gym time</option><option value="Workout reminder">Workout reminder</option><option value="Water reminder">Water reminder</option><option value="Progress check">Progress check</option></select></div>
+ </div>
+ <div class="row" style="margin-top:12px"><label class="item" style="border:0;padding:0"><input id="alarmEnabled" type="checkbox"><span>Enable daily reminder</span></label><button class="small-btn" id="testNotify">Test notification</button></div>
+ <p class="muted" id="alarmStatus">Reminder is off.</p>
 </div>
-<div class="card"><h2>Daily food checklist</h2><div id="foodList"></div></div>
 </section>
-<section id="progress" class="hidden">
-<div class="card"><h2>Progress check-in</h2><div class="grid">
-<div class="field"><label>Weight (kg)</label><input id="weight" type="number" step="0.1" placeholder="e.g. 79.5"></div>
-<div class="field"><label>Waist (cm)</label><input id="waist" type="number" step="0.1" placeholder="e.g. 94"></div>
-<div class="field"><label>Check-in date</label><input id="date" type="date"></div></div>
-<div class="field" style="margin-top:10px"><label>Notes</label><textarea id="notes" placeholder="Energy, strength, sleep, how you feel..."></textarea></div>
-<button class="primary" id="save">SAVE CHECK-IN</button>
-</div>
-<div class="card"><h2>Previous check-ins</h2><div id="history" class="muted">No check-ins yet.</div></div>
-<div class="card"><h2>Remember</h2><p class="muted">Weigh yourself under similar conditions once a week. Take progress photos every 2–4 weeks. Belly fat reduces through overall fat loss; spot reduction isn't possible.</p></div>
-</section>
-<footer>RAGAM FIT • Consistency over perfection</footer>
-</main>
+<footer>RAGAM FIT • CONSISTENCY OVER PERFECTION</footer></main>
 <script>
-const $=id=>document.getElementById(id);
-const storeKey='ragam-fit-v1';
-let data=JSON.parse(localStorage.getItem(storeKey)||'{"day":1,"checks":{},"food":{},"history":[]}');
-const workouts=[
-['CHEST + TRICEPS',['Treadmill warm-up — 5 min','Machine chest press — 3 × 10','Incline dumbbell press — 2 × 10','Cable fly — 2 × 12','Triceps pushdown — 3 × 12','Cool-down walk — 5 min']],
-['BACK + BICEPS',['Warm-up — 5 min','Lat pulldown — 3 × 10','Seated cable row — 3 × 10','One-arm dumbbell row — 2 × 10','Dumbbell curls — 3 × 12','Cool-down — 5 min']],
-['LEGS + ABS',['Warm-up — 5 min','Leg press — 3 × 10','Bodyweight squat — 2 × 10','Leg curl — 3 × 12','Calf raises — 2 × 15','Plank — 3 × 20 sec']],
-['RECOVERY',['Easy walk — 20–30 min','Gentle mobility — 10 min','Sleep and hydration check']],
-['SHOULDERS + UPPER',['Warm-up — 5 min','Machine shoulder press — 3 × 10','Lateral raise — 3 × 12','Face pull — 2 × 12','Light chest-supported row — 2 × 12']],
-['FULL BODY + CARDIO',['Warm-up — 5 min','Goblet squat — 2 × 10','Machine chest press — 2 × 10','Lat pulldown — 2 × 10','Easy cycling/walk — 15 min']],
-['REST DAY',['Rest and recover','Optional easy walk — 15–20 min','Prepare for next week']]
-];
-const foods=['Protein source with breakfast','Vegetables or fruit included','Protein source with lunch','Healthy evening snack','Balanced dinner','Enough water through the day'];
-function save(){localStorage.setItem(storeKey,JSON.stringify(data));render()}
-function render(){
- $('day').value=data.day;$('dayStat').textContent=data.day+'/180';
- const idx=(data.day-1)%7, [name,items]=workouts[idx];$('split').textContent=name;
- $('exerciseList').innerHTML=items.map((x,i)=>`<label class="item ${data.checks[data.day+'-'+i]?'done':''}"><input type="checkbox" data-i="${i}" ${data.checks[data.day+'-'+i]?'checked':''}><span>${x}</span></label>`).join('');
- $('foodList').innerHTML=foods.map((x,i)=>`<label class="item ${data.food[data.day+'-'+i]?'done':''}"><input type="checkbox" data-food="${i}" ${data.food[data.day+'-'+i]?'checked':''}><span>${x}</span></label>`).join('');
- const count=items.filter((x,i)=>data.checks[data.day+'-'+i]).length;const pct=Math.round(count/items.length*100);
- $('doneStat').textContent=pct+'%';$('bar').style.width=pct+'%';
- const last=data.history[data.history.length-1];$('weightStat').textContent=last?last.weight+' kg':'—';
- $('history').innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div class="log">${h.date} • ${h.weight} kg${h.waist?' • waist '+h.waist+' cm':''}${h.notes?' • '+escapeHtml(h.notes):''}</div>`).join(''):'No check-ins yet.';
+const $=x=>document.getElementById(x),K='ragam-fit-v2';let d=JSON.parse(localStorage.getItem(K)||'{"day":1,"checks":{},"food":{},"history":[],"notes":{},"alarm":{"time":"17:30","type":"Gym time","enabled":false}}');
+const plans=[['CHEST + TRICEPS',['Treadmill warm-up — 5 min','Machine chest press — 3 × 10','Incline dumbbell press — 2 × 10','Cable fly — 2 × 12','Triceps pushdown — 3 × 12']],['BACK + BICEPS',['Warm-up — 5 min','Lat pulldown — 3 × 10','Seated cable row — 3 × 10','One-arm dumbbell row — 2 × 10','Dumbbell curls — 3 × 12']],['LEGS + ABS',['Warm-up — 5 min','Leg press — 3 × 10','Bodyweight squat — 2 × 10','Leg curl — 3 × 12','Plank — 3 × 20 sec']],['RECOVERY',['Easy walk — 20–30 min','Gentle mobility — 10 min','Sleep and hydration check']],['SHOULDERS + UPPER',['Warm-up — 5 min','Machine shoulder press — 3 × 10','Lateral raise — 3 × 12','Face pull — 2 × 12']],['FULL BODY + CARDIO',['Warm-up — 5 min','Goblet squat — 2 × 10','Machine chest press — 2 × 10','Lat pulldown — 2 × 10','Easy cardio — 15 min']],['REST DAY',['Rest and recover','Optional easy walk — 15–20 min']]],food=['Protein with breakfast','Vegetables or fruit','Protein with lunch','Healthy evening snack','Balanced dinner','Enough water'];
+function save(){localStorage.setItem(K,JSON.stringify(d));render()}function render(){ $('day').value=d.day;$('ds').textContent=d.day+'/180';let [n,a]=plans[(d.day-1)%7];$('split').textContent=n;$('exercises').innerHTML=a.map((s,i)=>`<label class="item ${d.checks[d.day+'-'+i]?'done':''}"><input type="checkbox" data-i="${i}" ${d.checks[d.day+'-'+i]?'checked':''}><span>${s}</span></label>`).join('');$('foods').innerHTML=food.map((s,i)=>`<label class="item"><input type="checkbox" data-f="${i}" ${d.food[d.day+'-'+i]?'checked':''}><span>${s}</span></label>`).join('');let p=Math.round(a.filter((s,i)=>d.checks[d.day+'-'+i]).length/a.length*100);$('pct').textContent=p+'%';$('bar').style.width=p+'%';let last=d.history.at(-1);$('ws').textContent=last?last.weight+' kg':'—';$('history').innerHTML=d.history.length?d.history.slice().reverse().map(h=>`<div class="log">${h.date} • ${h.weight} kg${h.waist?' • waist '+h.waist+' cm':''}</div>`).join(''):'No check-ins yet.'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['workout','diet','progress','calendar'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab))});$('day').onchange=()=>{d.day=Math.max(1,Math.min(180,+$('day').value||1));save()};$('prev').onclick=()=>{d.day=Math.max(1,d.day-1);save()};$('next').onclick=()=>{d.day=Math.min(180,d.day+1);save()};$('exercises').onchange=e=>{if(e.target.dataset.i!==undefined){d.checks[d.day+'-'+e.target.dataset.i]=e.target.checked;save()}};$('foods').onchange=e=>{if(e.target.dataset.f!==undefined){d.food[d.day+'-'+e.target.dataset.f]=e.target.checked;save()}};$('date').value=new Date().toISOString().slice(0,10);$('save').onclick=()=>{if(!$('weight').value){alert('Enter weight first');return}d.history.push({date:$('date').value,weight:$('weight').value,waist:$('waist').value});save();alert('Check-in saved on this phone')};
+// Monthly calendar and reminder controls
+let viewMonth=new Date(), selectedDate=new Date();
+const dateKey=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+function drawCalendar(){
+ const y=viewMonth.getFullYear(),m=viewMonth.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+ $('monthLabel').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const heads=['S','M','T','W','T','F','S'];let out=heads.map(x=>`<span>${x}</span>`).join('');
+ for(let i=0;i<first.getDay();i++)out+='<span></span>';
+ for(let n=1;n<=days;n++){let dt=new Date(y,m,n),k=dateKey(dt),cl=[];if(k===dateKey(new Date()))cl.push('today');if(d.notes[k])cl.push('scheduled');if(k===dateKey(selectedDate))cl.push('selected');out+=`<button class="${cl.join(' ')}" data-date="${k}">${n}</button>`}
+ $('calendarGrid').innerHTML=out;$('selectedDateLabel').textContent='Selected: '+selectedDate.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('calendarNote').value=d.notes[dateKey(selectedDate)]||'';
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['workout','diet','progress'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab))});
-$('day').onchange=()=>{data.day=Math.max(1,Math.min(180,Number($('day').value)||1));save()};
-$('prev').onclick=()=>{data.day=Math.max(1,data.day-1);save()};$('next').onclick=()=>{data.day=Math.min(180,data.day+1);save()};
-$('exerciseList').onchange=e=>{if(e.target.dataset.i!==undefined){data.checks[data.day+'-'+e.target.dataset.i]=e.target.checked;save()}};
-$('foodList').onchange=e=>{if(e.target.dataset.food!==undefined){data.food[data.day+'-'+e.target.dataset.food]=e.target.checked;save()}};
-$('date').value=new Date().toISOString().slice(0,10);
-$('save').onclick=()=>{if(!$('weight').value){alert('Please enter your weight first.');return}data.history.push({date:$('date').value,weight:$('weight').value,waist:$('waist').value,notes:$('notes').value});$('weight').value='';$('waist').value='';$('notes').value='';save();alert('Check-in saved on this device.')};
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+$('monthPrev').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()-1);drawCalendar()};
+$('monthNext').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()+1);drawCalendar()};
+$('calendarGrid').onclick=e=>{let k=e.target.dataset.date;if(!k)return;selectedDate=new Date(k+'T12:00:00');drawCalendar()};
+$('saveNote').onclick=()=>{let k=dateKey(selectedDate),v=$('calendarNote').value.trim();if(v)d.notes[k]=v;else delete d.notes[k];localStorage.setItem(K,JSON.stringify(d));drawCalendar();alert('Monthly schedule saved on this device.')};
+function loadAlarm(){let a=d.alarm||{time:'17:30',type:'Gym time',enabled:false};$('alarmTime').value=a.time;$('alarmType').value=a.type;$('alarmEnabled').checked=a.enabled;$('alarmStatus').textContent=a.enabled?'Daily reminder enabled for '+a.time+'. Keep the app/browser active for reminders.':'Reminder is off.'}
+function saveAlarm(){d.alarm={time:$('alarmTime').value,type:$('alarmType').value,enabled:$('alarmEnabled').checked};localStorage.setItem(K,JSON.stringify(d));loadAlarm();armReminder()}
+let alarmTimer=null;
+async function notify(title,body){if(!('Notification'in window)){alert('This browser does not support notifications.');return}if(Notification.permission==='default'){let p=await Notification.requestPermission();if(p!=='granted'){alert('Please allow notifications in browser settings.');return}}if(Notification.permission==='granted')new Notification(title,{body,icon:'icon.svg'})}
+function armReminder(){if(alarmTimer)clearTimeout(alarmTimer);if(!d.alarm?.enabled)return;let [hh,mm]=d.alarm.time.split(':').map(Number),now=new Date(),next=new Date();next.setHours(hh,mm,0,0);if(next<=now)next.setDate(next.getDate()+1);let wait=next-now;alarmTimer=setTimeout(async()=>{await notify('RAGAM FIT — '+d.alarm.type,'Mama, time to stay consistent with your 180-day goal!');armReminder()},wait)}
+$('alarmTime').onchange=saveAlarm;$('alarmType').onchange=saveAlarm;$('alarmEnabled').onchange=async()=>{if($('alarmEnabled').checked&&'Notification'in window&&Notification.permission==='default'){let p=await Notification.requestPermission();if(p!=='granted'){$('alarmEnabled').checked=false;alert('Notifications permission was not granted.')}}saveAlarm()};
+$('testNotify').onclick=()=>notify('RAGAM FIT reminder','Notifications are working on this device.');
+drawCalendar();loadAlarm();armReminder();
+
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
